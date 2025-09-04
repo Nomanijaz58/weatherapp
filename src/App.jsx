@@ -44,8 +44,29 @@ function App() {
   }
 
   const toggleTheme = () => {
-    setIsDarkMode(!isDarkMode)
+    const newMode = !isDarkMode
+    setIsDarkMode(newMode)
+    
+    // Apply dark mode to html and body elements
+    if (newMode) {
+      document.documentElement.classList.add('dark')
+      document.body.classList.add('dark')
+    } else {
+      document.documentElement.classList.remove('dark')
+      document.body.classList.remove('dark')
+    }
   }
+
+  // Apply initial theme to html and body on mount
+  useEffect(() => {
+    if (isDarkMode) {
+      document.documentElement.classList.add('dark')
+      document.body.classList.add('dark')
+    } else {
+      document.documentElement.classList.remove('dark')
+      document.body.classList.remove('dark')
+    }
+  }, [isDarkMode])
 
   return (
     <div className={`app ${isDarkMode ? 'dark' : 'light'}`}>

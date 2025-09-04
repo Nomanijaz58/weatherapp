@@ -6,6 +6,11 @@ const NEWS_BASE_URL = 'https://newsapi.org/v2'
 
 export const getNewsData = async (category = 'general', country = 'us') => {
   try {
+    if (!NEWS_API_KEY) {
+      throw new Error('News API key is not configured')
+    }
+    
+    console.log('Fetching news data...')
     const response = await axios.get(`${NEWS_BASE_URL}/top-headlines`, {
       params: {
         country,
@@ -18,7 +23,14 @@ export const getNewsData = async (category = 'general', country = 'us') => {
     return response.data.articles || []
   } catch (error) {
     console.error('Error fetching news data:', error)
-    throw new Error('Failed to fetch news data. Please check your API key and try again.')
+    if (error.response) {
+      console.error('API Response:', error.response.data)
+      throw new Error(`News API error: ${error.response.data.message || 'Unknown error'}`)
+    } else if (error.request) {
+      throw new Error('Network error: Unable to connect to news service')
+    } else {
+      throw new Error('Failed to fetch news data. Please check your API key and try again.')
+    }
   }
 }
 
